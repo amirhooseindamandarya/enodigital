@@ -3,6 +3,8 @@ import { t } from "@/cms/fields";
 
 export { t };
 export const s = (type: string, name: string, content: Record<string, unknown>): SectionInstance => ({ type, name, active: true, content });
+/** نمایش سکشن فقط در برخی زبان‌ها (فیلد مشترک show_in)؛ مثلاً only("fa", s(...)) */
+export const only = (langs: string, sec: SectionInstance): SectionInstance => ({ ...sec, content: { ...sec.content, show_in: langs } });
 export const P = (page: string) => ({ page });
 export const M = (media: string) => ({ media });
 export const F = (form: string) => ({ form });

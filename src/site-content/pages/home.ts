@@ -1,21 +1,22 @@
-import { F, M, P, items, page, s, t, ul } from "../helpers";
+import { F, M, P, items, only, page, s, t, ul } from "../helpers";
 
 export const home = page("home", "خانه", "", ["خانه", "Home", "الرئيسية"], {
-  fa: ["اِنو دیجیتال | توسعهٔ نرم‌افزار و محصولات SaaS", "نرم‌افزار برای کسب‌وکارهای رو به رشد: لیموسی برای مشتری و فروش، لیموفود برای سفارش آنلاین غذا، سامانهٔ رفاهیات و نرم‌افزار سفارشی."],
+  fa: ["اِنو دیجیتال | توسعهٔ نرم‌افزار و محصولات SaaS", "بن نوروز کارکنان را بدون کوپن کاغذی صادر کنید: سامانهٔ رفاهیات، لیموسی برای مشتری و فروش، لیموفود برای سفارش آنلاین غذا و نرم‌افزار سفارشی."],
   en: ["ENODIGITAL | Software development and SaaS products", "Software for growing businesses: Limoc for customers and sales, LimoFood for online food ordering, an employee-benefits platform and custom software."],
   ar: ["إنو ديجيتال | تطوير البرمجيات ومنتجات SaaS", "برمجيات للأعمال النامية: ليموسي للعملاء والمبيعات، وليموفود للطلب الإلكتروني، ومنصة مزايا الموظفين، وبرمجيات مخصصة."],
 }, [
   s("home_hero", "هیروی صفحهٔ اصلی", {
     badge: t("محصولات آماده + توسعهٔ نرم‌افزار سفارشی", "Ready-made products + custom software", "منتجات جاهزة + برمجيات مخصصة"),
-    title: t("نرم‌افزارهایی برای کسب‌وکارهای رو به رشد.", "Software for businesses that are growing.", "برمجيات للأعمال التي تنمو."),
-    title_highlight: t("کسب‌وکارهای رو به رشد.", "that are growing.", "التي تنمو."),
+    title: t("بن نوروز کارکنان را بدون کوپن کاغذی صادر کنید", "Software for businesses that are growing.", "برمجيات للأعمال التي تنمو."),
+    title_highlight: t("بدون کوپن کاغذی", "that are growing.", "التي تنمو."),
     subtitle: t(
       "از محصولات نرم‌افزاری آماده تا راهکارهای اختصاصی؛ فناوری را به ابزاری برای ساده‌تر شدن فرایندها و توسعهٔ کسب‌وکار شما تبدیل می‌کنیم.",
       "From ready-made software products to tailored solutions, we turn technology into a tool that simplifies your processes and helps your business grow.",
       "من المنتجات البرمجية الجاهزة إلى الحلول المخصصة؛ نحوّل التقنية إلى أداة تبسّط إجراءاتك وتدعم نمو أعمالك.",
     ),
     buttons: [
-      { label: t("کشف محصولات", "Explore products", "اكتشف المنتجات"), page: P("products"), style: "primary" },
+      { label: t("درخواست دمو", "", ""), page: P("benefits"), anchor: "demo", style: "primary", show_in: "fa" },
+      { label: t("کشف محصولات", "Explore products", "اكتشف المنتجات"), page: P("products"), style: "primary", show_in: "en,ar" },
       { label: t("سفارش نرم‌افزار اختصاصی", "Commission custom software", "اطلب برمجيات مخصصة"), page: P("custom-software"), style: "ghost" },
     ],
     image_main: M("limoc-kanban"), image_main_title: t("لیموسی · نمای Kanban فروش", "Limoc · Sales Kanban", "ليموسي · لوحة Kanban للمبيعات"),
@@ -37,12 +38,20 @@ export const home = page("home", "خانه", "", ["خانه", "Home", "الرئ�
       { icon: "lifebuoy", title: t("همراهی پس از تحویل", "Support after launch", "مرافقة بعد التسليم"), desc: t("پشتیبانی، رفع اشکال و بهبود بر اساس استفادهٔ واقعی.", "Support, fixes and improvements based on real-world use.", "دعم وإصلاح وتحسين بناءً على الاستخدام الفعلي.") },
     ],
   }),
-  s("products_showcase", "ویترین محصولات", {
+  // نسخهٔ فارسی: سامانهٔ رفاهیات اول و بزرگ‌تر
+  only("fa", s("products_showcase", "ویترین محصولات", {
+    eyebrow: t("محصولات", "Products", "المنتجات"),
+    title: t("سه محصول مستقل، هرکدام برای یک بازار مشخص", "Three independent products, each for a specific market", "ثلاثة منتجات مستقلة، لكلٍّ منها سوقه"),
+    lead: t("هر محصول تیم، نقشهٔ راه و مخاطب خودش را دارد؛ اما همه با یک استاندارد ساخته می‌شوند.", "Each product has its own team, roadmap and audience — all built to the same standard.", "لكل منتج فريقه وخارطة طريقه وجمهوره، لكنها جميعاً تُبنى بالمعيار نفسه."),
+    featured: "benefits",
+    buttons: [{ label: t("مقایسهٔ محصولات", "Compare products", "قارن المنتجات"), page: P("products"), style: "ghost" }],
+  })),
+  only("en,ar", s("products_showcase", "ویترین محصولات", {
     eyebrow: t("محصولات", "Products", "المنتجات"),
     title: t("سه محصول مستقل، هرکدام برای یک بازار مشخص", "Three independent products, each for a specific market", "ثلاثة منتجات مستقلة، لكلٍّ منها سوقه"),
     lead: t("هر محصول تیم، نقشهٔ راه و مخاطب خودش را دارد؛ اما همه با یک استاندارد ساخته می‌شوند.", "Each product has its own team, roadmap and audience — all built to the same standard.", "لكل منتج فريقه وخارطة طريقه وجمهوره، لكنها جميعاً تُبنى بالمعيار نفسه."),
     buttons: [{ label: t("مقایسهٔ محصولات", "Compare products", "قارن المنتجات"), page: P("products"), style: "ghost" }],
-  }),
+  })),
   s("solution_finder", "انتخاب راهکار", {
     eyebrow: t("راهکار مناسب شما", "Find your fit", "الحل المناسب لك"),
     title: t("نیاز شما کدام است؟", "What do you need?", "ما الذي تحتاجه؟"),
@@ -106,12 +115,13 @@ export const home = page("home", "خانه", "", ["خانه", "Home", "الرئ�
     mode: "teaser",
     ...NEXT_PROJECT(),
   }),
-  s("blog_teaser", "آخرین مقالات", {
+  // بخش مقالات فعلاً از نسخهٔ فارسی صفحهٔ اصلی برداشته شده است
+  only("en,ar", s("blog_teaser", "آخرین مقالات", {
     eyebrow: t("مقالات و دانشنامه", "Articles", "المقالات"),
     title: t("یادداشت‌هایی دربارهٔ فروش، تجربهٔ مشتری و تحول دیجیتال", "Notes on sales, customer experience and digital transformation", "ملاحظات حول المبيعات وتجربة العملاء والتحول الرقمي"),
     buttons: [{ label: t("همهٔ مقالات", "All articles", "جميع المقالات"), page: P("blog"), style: "ghost" }],
     count: 3,
-  }),
+  })),
   s("cta_banner", "دعوت پایانی", CTA()),
 ]);
 

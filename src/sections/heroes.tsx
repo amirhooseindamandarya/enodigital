@@ -10,6 +10,8 @@ import { cn } from "@/lib/utils";
 import { Buttons, Check, Framed, th, type C, type SectionProps } from "./kit";
 
 const ease = [0.2, 0.7, 0.2, 1] as const;
+/** در موبایل (زیر sm) این عناصر بی‌انیمیشن و فوراً دیده می‌شوند؛ !important بر استایل درون‌خطی motion غلبه می‌کند */
+const NOANIM_MOBILE = "max-sm:!opacity-100 max-sm:![transform:none]";
 const up = (d = 0) => ({ initial: { opacity: 0, y: 24 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.8, delay: d, ease } });
 
 function Tag({ name, dot, className }: { name: string; dot: string; className?: string }) {
@@ -79,6 +81,20 @@ export function HomeHero({ c, ctx }: SectionProps) {
   );
 }
 
+/** نوار اعلان بالای هیرو (فیلد announcement)؛ اگر پیوند داشته باشد کل نوار قابل کلیک است */
+function Announcement({ a }: { a?: { label?: string; href?: string; external?: boolean } }) {
+  if (!a?.label) return null;
+  const inner = (
+    <span className="container-x flex items-center justify-center gap-2 py-2.5 text-center text-[13.5px] font-bold leading-6 sm:text-[14px]">
+      <Icon name="sparkles" className="hidden size-4 shrink-0 sm:block" />{a.label}
+      {a.href && <Icon name="arrow" className="size-4 shrink-0 ltr:-scale-x-100" />}
+    </span>
+  );
+  return a.href
+    ? <a href={a.href} className="relative block bg-amber text-navy transition-colors hover:bg-[#ffb81f]">{inner}</a>
+    : <p className="relative bg-amber text-navy">{inner}</p>;
+}
+
 /* ---------------- هیروی محصول ---------------- */
 export function ProductHero({ c, ctx, crumb }: SectionProps & { crumb: React.ReactNode }) {
   const chips = (c.chips ?? []) as { text: string }[];
@@ -89,13 +105,15 @@ export function ProductHero({ c, ctx, crumb }: SectionProps & { crumb: React.Rea
       <section className="relative overflow-hidden bg-navy pt-[72px] text-white">
         <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_50%_at_80%_0%,rgb(22_184_166/0.18),transparent_70%),radial-gradient(50%_50%_at_0%_100%,rgb(245_168_0/0.12),transparent_70%)]" />
         <div aria-hidden className="grid-lines pointer-events-none absolute inset-0" />
+        <Announcement a={c.announcement} />
         <div className="container-x relative pb-20 pt-10 sm:pt-14">
           {crumb}
           <div className="mx-auto mt-12 max-w-3xl text-center">
-            {c.badge && <motion.span {...up()} className="inline-flex items-center gap-2 rounded-full border border-teal/30 bg-teal/10 px-3 py-1 text-[13px] font-bold text-teal"><Icon name="building" className="size-4" />{c.badge}</motion.span>}
-            <motion.h1 {...up(0.05)} className="h-display mt-6 text-white">{c.title}</motion.h1>
-            {c.lead && <motion.p {...up(0.1)} className="mx-auto mt-5 max-w-2xl text-[17px] leading-[2] text-white/70 sm:text-[19px]">{c.lead}</motion.p>}
-            <motion.div {...up(0.18)}><Buttons items={c.buttons} theme="benefits" dark firstArrow={false} className="mt-9 justify-center" override={(_, i) => (i === 0 ? "teal" : "ghostDark")} /></motion.div>
+            {c.badge && <motion.span {...up()} className={cn("inline-flex items-center gap-2 rounded-full border border-teal/30 bg-teal/10 px-3 py-1 text-[13px] font-bold text-teal", NOANIM_MOBILE)}><Icon name="building" className="size-4" />{c.badge}</motion.span>}
+            <motion.h1 {...up(0.05)} className={cn("h-display mt-6 text-white", NOANIM_MOBILE)}>{c.title}</motion.h1>
+            {c.note?.text && <motion.p {...up(0.08)} className={cn("mt-4 inline-flex items-center gap-2 text-[14.5px] font-bold text-teal", NOANIM_MOBILE)}><Icon name="clock" className="size-4" />{c.note.text}</motion.p>}
+            {c.lead && <motion.p {...up(0.1)} className={cn("mx-auto mt-5 max-w-2xl text-[17px] leading-[2] text-white/70 sm:text-[19px]", NOANIM_MOBILE)}>{c.lead}</motion.p>}
+            <motion.div {...up(0.18)} className={NOANIM_MOBILE}><Buttons items={c.buttons} theme="benefits" dark firstArrow={false} className="mt-9 justify-center" override={(_, i) => (i === 0 ? "teal" : "ghostDark")} /></motion.div>
           </div>
           <div className="relative mx-auto mt-16 max-w-5xl">
             <motion.div {...up(0.25)}><Framed image={c.image_main} frame="browser_dark" title={c.image_main_title} className="shadow-[var(--shadow-float)]" eager /></motion.div>

@@ -11,6 +11,7 @@ import { buttonVariants } from "@/components/ui/button";
 import type { ResolvedMenuItem } from "@/cms/resolve";
 import type { Locale } from "@/cms/types";
 import { cn } from "@/lib/utils";
+import type { ContactLink } from "@/lib/contact";
 import { Logo, type LogoData } from "./logo";
 
 export type HeaderProduct = { key: string; name: string; category: string; tagline: string; icon: IconName; href: string; soft: string; accent: string };
@@ -23,6 +24,8 @@ export type HeaderProps = {
   nav: ResolvedMenuItem[];
   products: HeaderProduct[];
   cta?: { label: string; href: string };
+  /** تلفن ثابت و موبایل فروش (فقط مقادیر پرشده) */
+  phones?: ContactLink[];
   mega: { eyebrow: string; title: string; desc: string; buttons: { label: string; href: string; style?: string }[] };
   languages: { locale: Locale; href: string; name: string }[];
   account: { href: string; label: string };
@@ -169,6 +172,16 @@ export function Header(p: HeaderProps) {
             className={cn("hidden h-10 items-center gap-1.5 rounded-xl px-2.5 text-[13.5px] font-bold transition-colors sm:flex", onDark ? "text-white/80 hover:bg-white/10 hover:text-white" : "text-ink-2 hover:bg-paper hover:text-ink")}>
             <UserRound className="size-[18px]" aria-hidden /><span className="hidden xl:inline">{p.account.label}</span>
           </a>
+          {!!p.phones?.length && (
+            <div className="hidden flex-col items-end gap-0.5 px-1.5 xl:flex">
+              {p.phones.map((ph) => (
+                <a key={ph.kind} href={ph.href} dir="ltr" title={ph.label}
+                  className={cn("flex items-center gap-1.5 text-[13px] font-bold leading-5 transition-colors", onDark ? "text-white/80 hover:text-white" : "text-ink-2 hover:text-ink")}>
+                  {ph.value}<Icon name={ph.icon} className="size-3.5 opacity-70" />
+                </a>
+              ))}
+            </div>
+          )}
           {p.cta && <Link href={p.cta.href} className={cn(buttonVariants({ variant: onDark ? "light" : "primary", size: "sm" }), "hidden sm:inline-flex")}>{p.cta.label}</Link>}
 
           <Dialog.Root open={mobile} onOpenChange={setMobile}>
@@ -223,6 +236,16 @@ export function Header(p: HeaderProps) {
                           </div>
                         )}
                       </div>
+                      {!!p.phones?.length && (
+                        <div className="grid gap-2 border-t border-line p-5 pb-0">
+                          {p.phones.map((ph) => (
+                            <a key={ph.kind} href={ph.href} className="flex h-12 items-center justify-between rounded-xl border border-line-2 px-4 text-[15px] font-bold">
+                              <span className="flex items-center gap-2 text-ink-2"><Icon name={ph.icon} className="size-[18px]" />{ph.label}</span>
+                              <span dir="ltr">{ph.value}</span>
+                            </a>
+                          ))}
+                        </div>
+                      )}
                       <div className="border-t border-line p-5 pb-0">
                         <a href={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${p.account.href}`} className="flex h-12 items-center justify-center gap-2 rounded-xl border border-line-2 text-[15px] font-bold"><UserRound className="size-[18px]" aria-hidden />{p.account.label}</a>
                       </div>

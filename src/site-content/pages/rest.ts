@@ -1,5 +1,5 @@
 import { APPROACH, CTA, NEXT_PROJECT, PROCESS, SERVICES } from "./home";
-import { F, M, P, items, page, s, t } from "../helpers";
+import { F, M, P, items, only, page, s, t } from "../helpers";
 
 /* ---------------- نرم‌افزار سفارشی ---------------- */
 export const customSoftware = page("custom-software", "نرم‌افزار سفارشی", "custom-software", ["توسعهٔ نرم‌افزار سفارشی", "Custom software development", "تطوير البرمجيات المخصصة"], {
@@ -118,6 +118,17 @@ export const about = page("about", "درباره ما", "about", ["درباره 
     title: t("مجموعه بازرگانی سامانه‌های پیشرو اقتصاد نوین دیجیتال", "Pioneering systems for the new digital economy", "منظومة أنظمة رائدة للاقتصاد الرقمي الجديد"),
     text: t("نشانهٔ اِنو دیجیتال از سه لایه ساخته شده است؛ لایه‌هایی که مثل محصولات و خدمات ما، هرکدام نقش خودشان را دارند و در کنار هم یک کل منسجم می‌سازند.", "The ENODIGITAL mark is built from three layers. Like our products and services, each has its own role, and together they form a coherent whole.", "يتكوّن شعار إنو ديجيتال من ثلاث طبقات؛ ولكلٍّ منها دورها مثل منتجاتنا وخدماتنا، وتشكّل معاً كلاً متماسكاً."),
   }),
+  // معرفی مدیرعامل و مسئول فروش؛ تا وقتی فردی وارد نشده، این بخش نمایش داده نمی‌شود
+  only("fa", s("team", "تیم", {
+    eyebrow: t("تیم ما", "", ""),
+    title: t("با چه کسانی کار می‌کنید", "", ""),
+    members: [
+      // TODO: مدیرعامل → { photo: M("team-ceo"), name: t("…", "", ""), role: t("مدیرعامل", "", ""), bio: t("یک خط سابقه", "", "") },
+      // TODO: مسئول فروش → { photo: M("team-sales"), name: t("…", "", ""), role: t("مسئول فروش", "", ""), bio: t("یک خط سابقه", "", "") },
+      // (عکس‌ها را در public/media بگذارید و در media.ts ثبت کنید)
+    ],
+    surface: "white",
+  })),
   s("pillars", "حوزه‌های فعالیت", {
     items: [
       { icon: "layers", theme: "brand", title: t("محصولات نرم‌افزاری آماده", "Ready-made software products", "المنتجات البرمجية الجاهزة"), desc: t("سه محصول مستقل که هرکدام بازار هدف، مدل فروش و تیم خود را دارند.", "Three independent products, each with its own market, sales model and team.", "ثلاثة منتجات مستقلة لكلٍّ منها سوقه ونموذج بيعه وفريقه."), list_products: true },

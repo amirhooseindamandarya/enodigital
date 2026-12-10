@@ -86,7 +86,7 @@ function validateValue(where: string, f: FieldDef, v: unknown) {
     for (const k of Object.keys(o)) if (!langs.includes(k)) err(where, `زبان تعریف‌نشده: ${k}`);
     if (!o[DEF]) err(where, `مقدار زبان پیش‌فرض (${DEF}) خالی است`);
     for (const l of langs) if (typeof o[l] === "string") checkText(`${where}.${l}`, o[l] as string, f.type === "richtext");
-    for (const l of langs) if (!o[l]) warn(where, `ترجمهٔ ${l} خالی است`);
+    for (const l of shownLangs) if (!o[l]) warn(where, `ترجمهٔ ${l} خالی است`);
     return;
   }
   switch (f.type) {
@@ -116,11 +116,20 @@ function validateValue(where: string, f: FieldDef, v: unknown) {
   }
 }
 
+/** زبان‌هایی که شیء جاری در آن‌ها نمایش داده می‌شود (فیلد show_in)؛ ترجمهٔ خالی فقط برای این‌ها هشدار دارد */
+let shownLangs: string[] = langs;
 function validateObject(where: string, fields: FieldDef[], obj: Record<string, unknown>) {
   if (typeof obj !== "object" || obj === null || Array.isArray(obj)) return err(where, "باید شیء باشد");
   const keys = new Set(fields.map((f) => f.key));
   for (const k of Object.keys(obj)) if (!keys.has(k)) err(where, `کلید «${k}» در تعریف فیلدها نیست`);
+  const prev = shownLangs;
+  if (typeof obj.show_in === "string" && obj.show_in.trim()) {
+    const only = obj.show_in.split(/[,\s]+/).filter(Boolean);
+    for (const l of only) if (!langs.includes(l)) err(`${where}.show_in`, `زبان تعریف‌نشده: ${l}`);
+    shownLangs = prev.filter((l) => only.includes(l));
+  }
   for (const f of fields) validateValue(`${where}.${f.key}`, f, obj[f.key]);
+  shownLangs = prev;
 }
 
 function validateFieldDefs(where: string, fields: FieldDef[], nested = false) {

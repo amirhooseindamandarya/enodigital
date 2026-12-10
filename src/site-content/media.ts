@@ -4,7 +4,7 @@ import { t } from "@/cms/fields";
 /** فایل‌ها در public/media هستند و همین پوشه در بسته به media/ تبدیل می‌شود */
 export const media: MediaItem[] = [
   { ref: "logo-mark", file: "media/logo-mark.png", alt: t("نشانهٔ اِنو دیجیتال", "ENODIGITAL mark", "شعار إنو ديجيتال") },
-  { ref: "logo-mark-white", file: "media/logo-mark-white.png", alt: t("نشانهٔ اِنو دیجیتال", "ENODIGITAL mark", "شعار إنو ديجيتال") },
+  { ref: "logo-mark-white", file: "media/logo-mark-white.png", alt: t("اِنو دیجیتال", "ENODIGITAL mark", "شعار إنو ديجيتال") },
   { ref: "logo-wordmark", file: "media/logo-wordmark.webp", alt: t("ENODIGITAL", "ENODIGITAL", "ENODIGITAL") },
   { ref: "logo-wordmark-white", file: "media/logo-wordmark-white.webp", alt: t("ENODIGITAL", "ENODIGITAL", "ENODIGITAL") },
   { ref: "logo-full", file: "media/logo-full.webp", alt: t("لوگوی اِنو دیجیتال؛ مجموعه بازرگانی سامانه‌های پیشرو اقتصاد نوین دیجیتال", "ENODIGITAL logo", "شعار إنو ديجيتال") },

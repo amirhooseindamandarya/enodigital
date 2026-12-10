@@ -8,7 +8,7 @@ import { LimoFoodBoard } from "@/components/mockups/limofood";
 import { num, ui } from "@/cms/i18n";
 import { publishedPosts } from "@/cms/resolve";
 import { cn } from "@/lib/utils";
-import { Arrow, Buttons, Check, Framed, Heading, Img, Section, SmartLink, lis, sf, th, type C, type Product, type Project, type SectionProps } from "./kit";
+import { Arrow, Buttons, Check, Framed, Heading, Img, Section, SectionCta, SmartLink, lis, sf, th, type C, type Product, type Project, type SectionProps } from "./kit";
 
 /* ---------------- معرفی با کارت‌ها ---------------- */
 export function IntroCards({ c }: SectionProps) {
@@ -68,7 +68,11 @@ function ProductCta({ p, dark }: { p: Product; dark?: boolean }) {
 }
 
 export function ProductsShowcase({ c, ctx }: SectionProps) {
-  const [first, ...rest] = ctx.g.products.items;
+  // محصول برجسته (فیلد featured) اول و در کارت بزرگ می‌آید؛ بقیه به همان ترتیب فهرست محصولات
+  const all = ctx.g.products.items;
+  const lead = all.find((p) => p.key === c.featured);
+  const [first, ...rest] = lead ? [lead, ...all.filter((p) => p !== lead)] : all;
+  const firstBg = first?.theme === "benefits" ? "bg-[radial-gradient(80%_80%_at_50%_0%,rgb(22_184_166/0.14),transparent)] bg-navy/[0.03]" : first?.theme === "limofood" ? "bg-gradient-to-b from-[#fff0ee] to-[#fffafa]" : "bg-gradient-to-br from-limoc/[0.08] to-limoc-sun/[0.10]";
   return (
     <section id="products" className="bg-paper py-24 sm:py-32">
       <div className="container-x">
@@ -84,7 +88,7 @@ export function ProductsShowcase({ c, ctx }: SectionProps) {
                 <Highlights p={first} />
                 <ProductCta p={first} />
               </div>
-              <div className="relative overflow-hidden bg-gradient-to-br from-limoc/[0.08] to-limoc-sun/[0.10] p-6 sm:p-10">
+              <div className={cn("relative overflow-hidden p-6 sm:p-10", firstBg)}>
                 <Framed image={first.image} title={first.image_title} className="shadow-[var(--shadow-lift)] transition-transform duration-700 group-hover:-translate-y-1.5 lg:w-[118%] lg:translate-x-[-12%] ltr:lg:translate-x-0" />
               </div>
             </article>
@@ -96,7 +100,7 @@ export function ProductsShowcase({ c, ctx }: SectionProps) {
             return (
               <Reveal key={p.key} delay={i * 0.08}>
                 <article className={cn("group flex h-full flex-col overflow-hidden rounded-[1.75rem] border shadow-[var(--shadow-soft)] transition-shadow duration-500 hover:shadow-[var(--shadow-lift)]", dark ? "border-navy-3 bg-navy" : "border-line bg-white")}>
-                  <div className={cn("relative h-[300px] overflow-hidden sm:h-[340px]", dark ? "bg-[radial-gradient(80%_80%_at_50%_0%,rgb(22_184_166/0.22),transparent)]" : "bg-gradient-to-b from-[#fff0ee] to-[#fffafa]")}>
+                  <div className={cn("relative h-[300px] overflow-hidden sm:h-[340px]", dark ? "bg-[radial-gradient(80%_80%_at_50%_0%,rgb(22_184_166/0.22),transparent)]" : p.theme === "limoc" ? "bg-gradient-to-br from-limoc/[0.08] to-limoc-sun/[0.10]" : "bg-gradient-to-b from-[#fff0ee] to-[#fffafa]")}>
                     <div className="absolute -bottom-6 left-[6%] w-[88%] transition-transform duration-700 group-hover:-translate-y-2">
                       <Framed image={p.image} title={p.image_title} className={dark ? "shadow-[var(--shadow-float)]" : "shadow-[var(--shadow-lift)]"} />
                     </div>
@@ -382,6 +386,7 @@ export function MediaSplit({ c, ctx }: SectionProps) {
         </Stagger>
       )}
       {c.note && <p className={cn("mt-6 rounded-2xl border p-4 text-[14px] leading-7", s.dark ? "border-white/10 text-white/60" : "border-line bg-paper text-ink-2")}>{c.note}</p>}
+      <SectionCta cta={c.cta} theme={c.theme} dark={s.dark} className="mt-8 sm:justify-start" />
     </div>
   );
   if (c.layout === "stacked") {

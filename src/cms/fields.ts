@@ -80,8 +80,13 @@ export const linkChildren = (reqLabel = true): FieldDef[] => [
   plain("anchor", "لنگر (#)", { desc: "مثلاً demo؛ با صفحهٔ داخلی یا به‌تنهایی" }),
   url("url", "آدرس بیرونی"),
 ];
+/**
+ * نمایش فقط در برخی زبان‌ها: کد زبان‌ها با ویرگول (مثل fa یا en,ar)؛ خالی = همهٔ زبان‌ها.
+ * روی سکشن، ردیف تکرارشونده و گروه کار می‌کند (resolve.ts → hiddenIn).
+ */
+export const showIn = () => plain("show_in", "نمایش فقط در زبان‌ها", { desc: "کد زبان‌ها با ویرگول؛ مثل fa یا en,ar. خالی = همهٔ زبان‌ها" });
 export const buttons = (key = "buttons", label = "دکمه‌ها") =>
-  rep(key, label, [...linkChildren(), sel("style", "نوع", BUTTON_STYLES), bool("new_tab", "باز شدن در زبانهٔ جدید")]);
+  rep(key, label, [...linkChildren(), sel("style", "نوع", BUTTON_STYLES), bool("new_tab", "باز شدن در زبانهٔ جدید"), showIn()]);
 /** پیوند اختیاری (group): خالی ماندنش مجاز است، پس متنش الزامی نیست */
 export const link = (key: string, label: string) => grp(key, label, linkChildren(false));
 

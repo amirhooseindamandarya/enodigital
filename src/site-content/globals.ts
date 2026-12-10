@@ -12,6 +12,9 @@ const content: Record<keyof typeof globalFields, Record<string, unknown>> = {
       "Pioneering systems for the new digital economy",
       "منظومة أنظمة رائدة للاقتصاد الرقمي الجديد",
     ),
+    // TODO: نام ثبتی شرکت → legal_name: t("…", "…", "…")  (در نوار پایین فوتر؛ تا خالی است نمایش داده نمی‌شود)
+    national_id: "", // TODO: شناسهٔ ملی شرکت
+    registration_no: "", // TODO: شمارهٔ ثبت شرکت
     tagline: t("نرم‌افزارهایی برای کسب‌وکارهای رو به رشد", "Software for growing businesses", "برمجيات للأعمال النامية"),
     description: t(
       "شرکت توسعهٔ نرم‌افزار؛ سازندهٔ لیموسی (مدیریت مشتری و فروش)، لیموفود (سفارش‌گیری آنلاین غذا) و سامانهٔ بن الکترونیکی رفاهیات، و مجری پروژه‌های نرم‌افزاری سفارشی.",
@@ -46,7 +49,13 @@ const content: Record<keyof typeof globalFields, Record<string, unknown>> = {
   },
 
   contact_info: {
-    // تلفن، ایمیل، نشانی و ساعات کاری را در پنل وارد کنید؛ فیلدهای خالی در سایت نمایش داده نمی‌شوند
+    // فیلدهای خالی در هیچ جای سایت نمایش داده نمی‌شوند (هدر، فوتر، صفحهٔ تماس، نوار پایین موبایل).
+    phone: "", // TODO: تلفن ثابت، مثل ۰۲۱-xxxxxxxx
+    sales_mobile: "", // TODO: موبایل فروش، مثل ۰۹xx xxx xxxx
+    messenger: "", // TODO: "whatsapp" یا "bale"
+    messenger_id: "", // TODO: واتساپ: شماره با کد کشور (98912…)؛ بله: شناسهٔ کاربری
+    email: "", // TODO: ایمیل
+    // TODO: نشانی دفتر → address: t("…", "…", "…")
     socials: [],
     form_link_label: t("فرم تماس و درخواست مشاوره", "Contact form & consultation", "نموذج التواصل وطلب الاستشارة"),
   },
@@ -136,6 +145,28 @@ const content: Record<keyof typeof globalFields, Record<string, unknown>> = {
 
   projects: {
     items: [
+      // نسخهٔ فارسی بدون جملهٔ «نتیجهٔ کمّی…»؛ نسخهٔ انگلیسی/عربی بدون تغییر
+      {
+        key: "benefits-platform",
+        published: true,
+        name: t("سامانهٔ بن الکترونیکی رفاهیات", "Electronic employee-benefits platform", "منصة القسائم الإلكترونية لمزايا الموظفين"),
+        problem: t(
+          "مدیریت رفاهیات کارکنان با کوپن کاغذی، تأیید حضوری و جمع‌زنی دستی فاکتورهای فروشگاه‌ها.",
+          "Employee benefits were run with paper coupons, in-person approval and manual tallying of merchant invoices.",
+          "كانت مزايا الموظفين تُدار بقسائم ورقية وموافقة حضورية وجمع يدوي لفواتير المتاجر.",
+        ),
+        solution: t(
+          "سامانه‌ای با سه پنل مدیریت، فروشندگان و کارکنان؛ صدور بن، تأیید خرید با کد ۵ رقمی، تسویه و ۲۸ گزارش Excel.",
+          "A platform with admin, merchant and employee panels: voucher issuing, purchase confirmation with a 5-digit code, settlement and 28 Excel reports.",
+          "منصة بثلاث لوحات للإدارة والتجار والموظفين: إصدار القسائم وتأكيد الشراء برمز من 5 أرقام والتسوية و28 تقريراً بصيغة Excel.",
+        ),
+        // TODO: نتیجهٔ کمّی پروژه (عدد واقعی و قابل‌استناد) → result: t("…", "…", "…")
+        tags: ul(["Laravel", "Laravel", "Laravel"], ["React", "React", "React"], ["سازمانی", "Enterprise", "مؤسسي"]),
+        image: { media: "refah-admin-dashboard" },
+        frame: "dark",
+        page: { page: "benefits" },
+        show_in: "fa",
+      },
       {
         key: "benefits-platform",
         published: true,
@@ -159,6 +190,7 @@ const content: Record<keyof typeof globalFields, Record<string, unknown>> = {
         image: { media: "refah-admin-dashboard" },
         frame: "dark",
         page: { page: "benefits" },
+        show_in: "en,ar",
       },
     ],
   },

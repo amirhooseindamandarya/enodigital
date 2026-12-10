@@ -5,8 +5,11 @@
  */
 import type { SectionTypeDef } from "@/cms/types";
 import {
-  T, TA, RT, anchor, bool, buttons, formRef, heading, icon, img, int, link, list, pageRef, plain, rep, sel, surface, theme, url,
+  T, TA, RT, anchor, bool, buttons, formRef, grp, heading, icon, img, int, link, linkChildren, list, pageRef, plain, rep, sel, showIn, surface, theme, url,
 } from "@/cms/fields";
+
+/** دکمهٔ اختیاری پایان بخش (مثلاً «درخواست دمو» که به فرم پایین صفحه می‌رود) */
+const endCta = () => grp("cta", "دکمهٔ پایان بخش", [...linkChildren(false), showIn()]);
 
 const card = () => [icon(), T("title", "عنوان", { req: true }), TA("desc", "توضیح")];
 const step = () => [T("title", "عنوان", { req: true }), TA("desc", "توضیح")];
@@ -18,7 +21,7 @@ const FRAMES = [
   { value: "board", label: "تابلوی سفارش‌های لیموفود (طرح آماده)" },
 ];
 
-export const sectionTypes: Record<string, SectionTypeDef> = {
+const types: Record<string, SectionTypeDef> = {
   /* ---------------- عمومی ---------------- */
   page_header: {
     name: "سربرگ صفحه",
@@ -49,6 +52,7 @@ export const sectionTypes: Record<string, SectionTypeDef> = {
       sel("columns", "تعداد ستون", [{ value: "2", label: "۲" }, { value: "3", label: "۳" }, { value: "4", label: "۴" }]),
       sel("align", "چینش عنوان", [{ value: "start", label: "راست‌چین" }, { value: "center", label: "وسط‌چین" }]),
       T("number_prefix", "پیشوند شماره‌گذاری", { desc: "مثلاً «مدل»؛ اگر پر شود، به‌جای آیکون «مدل ۱، مدل ۲…» نمایش داده می‌شود" }),
+      endCta(),
       theme(), surface(), anchor(),
     ],
   },
@@ -77,7 +81,7 @@ export const sectionTypes: Record<string, SectionTypeDef> = {
     description: "آکاردئون پرسش و پاسخ (با دادهٔ ساخت‌یافتهٔ FAQ برای گوگل)",
     fields: [
       ...heading({ lead: false }),
-      rep("items", "پرسش‌ها", [T("q", "پرسش", { req: true }), TA("a", "پاسخ", { req: true })], { req: true }),
+      rep("items", "پرسش‌ها", [T("q", "پرسش", { req: true }), TA("a", "پاسخ", { req: true }), showIn()], { req: true }),
       T("aside_title", "عنوان کادر کناری"), TA("aside_desc", "توضیح کادر کناری"), link("aside_link", "دکمهٔ کادر کناری"),
       theme(), surface(),
     ],
@@ -92,6 +96,7 @@ export const sectionTypes: Record<string, SectionTypeDef> = {
       list("bullets", "نکات کنار فرم"),
       formRef("form", "فرم", { req: true }),
       T("submit_label", "متن دکمهٔ ارسال", { desc: "خالی = متن پیش‌فرض فرم" }),
+      T("submit_note", "متن کوتاه زیر دکمهٔ ارسال"),
       plain("context", "زمینهٔ درخواست", { desc: "همراه فرم ارسال می‌شود؛ مثلاً limoc" }),
       link("secondary_link", "پیوند کنار فرم"),
       theme(),
@@ -122,7 +127,7 @@ export const sectionTypes: Record<string, SectionTypeDef> = {
   products_showcase: {
     name: "ویترین محصولات",
     description: "کارت بزرگ محصولات (داده از گروه سراسری «محصولات»)",
-    fields: [...heading(), buttons()],
+    fields: [...heading(), buttons(), plain("featured", "محصول برجسته (اول و بزرگ‌تر)", { desc: "شناسهٔ محصول، مثل benefits؛ خالی = ترتیب فهرست محصولات" })],
   },
   solution_finder: {
     name: "انتخاب راهکار",
@@ -185,9 +190,11 @@ export const sectionTypes: Record<string, SectionTypeDef> = {
     description: "سربرگ اختصاصی هر محصول با تصاویر و کارت‌های شناور",
     fields: [
       sel("variant", "طرح", [{ value: "limoc", label: "لیموسی (کرم و سبز)" }, { value: "limofood", label: "لیموفود (گرم)" }, { value: "benefits", label: "رفاهیات (تیره و وسط‌چین)" }], { req: true }),
+      grp("announcement", "نوار اعلان بالای صفحه", [...linkChildren(false), showIn()]),
       T("badge", "برچسب"),
       T("title", "عنوان", { req: true }),
       T("title_highlight", "بخش رنگی عنوان", { desc: "باید عیناً بخشی از عنوان باشد" }),
+      grp("note", "خط کوتاه زیر عنوان", [T("text", "متن"), showIn()]),
       T("subtitle", "شعار درشت زیر عنوان"),
       TA("lead", "توضیح"),
       buttons(),
@@ -228,6 +235,7 @@ export const sectionTypes: Record<string, SectionTypeDef> = {
       sel("frame", "قاب تصویر", FRAMES),
       sel("layout", "چیدمان", [{ value: "split", label: "دوستونه" }, { value: "stacked", label: "تصویر عریض زیر متن" }]),
       sel("image_side", "سمت تصویر", [{ value: "end", label: "انتها" }, { value: "start", label: "ابتدا" }]),
+      endCta(),
       theme(), surface(), anchor(),
     ],
   },
@@ -266,6 +274,7 @@ export const sectionTypes: Record<string, SectionTypeDef> = {
       rep("nodes", "گره‌ها", card(), { req: true }),
       list("flows", "برچسب جریان‌ها (بین گره‌ها)"),
       T("closing", "جمع‌بندی پایین"),
+      endCta(),
       theme(), surface(), anchor(),
     ],
   },
@@ -318,6 +327,15 @@ export const sectionTypes: Record<string, SectionTypeDef> = {
   },
 
   /* ---------------- درباره و تماس ---------------- */
+  team: {
+    name: "معرفی افراد",
+    description: "کارت افراد کلیدی (عکس، نام، سمت و یک خط سابقه)؛ تا وقتی فردی وارد نشده، بخش نمایش داده نمی‌شود",
+    fields: [
+      ...heading(),
+      rep("members", "افراد", [img("photo", "عکس"), T("name", "نام", { req: true }), T("role", "سمت"), TA("bio", "یک خط سابقه")]),
+      surface(),
+    ],
+  },
   identity_card: {
     name: "هویت برند",
     description: "لوگو در کنار عنوان و متن",
@@ -342,10 +360,18 @@ export const sectionTypes: Record<string, SectionTypeDef> = {
 };
 
 /** گروه‌های سراسری: تعریف فیلدها (محتوا در src/site-content/globals.ts) */
+/** همهٔ انواع سکشن + فیلد مشترک «نمایش فقط در زبان‌ها» */
+export const sectionTypes: Record<string, SectionTypeDef> = Object.fromEntries(
+  Object.entries(types).map(([k, d]) => [k, { ...d, fields: [...d.fields, showIn()] }]),
+);
+
 export const globalFields = {
   brand: [
     T("name", "نام شرکت", { req: true }),
     T("legal_tagline", "عنوان حقوقی (زیر لوگو)"),
+    T("legal_name", "نام ثبتی شرکت (فوتر)"),
+    plain("national_id", "شناسهٔ ملی"),
+    plain("registration_no", "شمارهٔ ثبت"),
     T("tagline", "شعار"),
     TA("description", "توضیح کوتاه (فوتر و موتورهای جست‌وجو)"),
     T("footer_note", "متن فوتر"),
@@ -361,7 +387,10 @@ export const globalFields = {
     buttons("mega_buttons", "دکمه‌های ستون کناری"),
   ],
   contact_info: [
-    plain("phone", "تلفن"),
+    plain("phone", "تلفن ثابت"),
+    plain("sales_mobile", "موبایل فروش"),
+    sel("messenger", "پیام‌رسان", [{ value: "whatsapp", label: "واتساپ" }, { value: "bale", label: "بله" }]),
+    plain("messenger_id", "شماره یا شناسهٔ پیام‌رسان", { desc: "واتساپ: شماره با کد کشور مثل 98912…؛ بله: شناسهٔ کاربری" }),
     plain("email", "ایمیل"),
     T("address", "نشانی"),
     T("hours", "ساعات پاسخ‌گویی"),
@@ -401,6 +430,7 @@ export const globalFields = {
       sel("frame", "قاب تصویر", [{ value: "dark", label: "تیره" }, { value: "light", label: "روشن" }]),
       { key: "page", label: "صفحهٔ مرتبط", type: "page_reference" as const },
       url("url", "پیوند بیرونی"),
+      showIn(),
     ]),
   ],
   footer: [

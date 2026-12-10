@@ -2,7 +2,7 @@
  * رندر صفحه از روی داده: هر سکشن با کلید نوعش (type) به کامپوننت متناظر می‌رسد.
  * افزودن نوع جدید = تعریف در schemas.ts + افزودن کامپوننت به همین نقشه.
  */
-import { resolveObject } from "@/cms/resolve";
+import { hiddenIn, resolveObject } from "@/cms/resolve";
 import { ui } from "@/cms/i18n";
 import type { SectionInstance } from "@/cms/types";
 import { sectionTypes } from "./schemas";
@@ -48,6 +48,7 @@ const registry: Record<string, { C: Comp; client?: boolean }> = {
   panels_showcase: { C: K.PanelsShowcase },
   other_products: { C: K.OtherProducts },
   identity_card: { C: G.IdentityCard },
+  team: { C: G.Team },
   pillars: { C: G.Pillars },
   contact_panel: { C: ContactPanel },
   pricing_plans: { C: PricingPlans, client: true },
@@ -62,7 +63,7 @@ export function RenderSections({ sections, ctx }: { sections: SectionInstance[];
   const clientCtx = { ...ctx, site: undefined, g: { products: ctx.g.products } } as unknown as SectionCtx;
   return (
     <>
-      {sections.filter((s) => s.active !== false).map((s, i) => {
+      {sections.filter((s) => s.active !== false && !hiddenIn(s.content, ctx.locale)).map((s, i) => {
         const def = sectionTypes[s.type];
         const entry = registry[s.type];
         if (!def || !entry) {

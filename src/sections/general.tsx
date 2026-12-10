@@ -6,7 +6,7 @@ import { FaqList } from "@/components/ui/accordion";
 import { JsonLd } from "@/lib/seo";
 import { num, ui } from "@/cms/i18n";
 import { cn } from "@/lib/utils";
-import { Breadcrumb, Buttons, Check, Heading, Section, SmartLink, sf, th, type C, type SectionProps } from "./kit";
+import { Breadcrumb, Buttons, Check, Heading, Section, SectionCta, SmartLink, sf, th, type C, type SectionProps } from "./kit";
 import { buttonVariants } from "@/components/ui/button";
 
 /* ---------------- سربرگ صفحه ---------------- */
@@ -100,6 +100,7 @@ export function FeatureGrid({ c, ctx }: SectionProps) {
           </StaggerItem>
         ))}
       </Stagger>
+      <SectionCta cta={c.cta} theme={c.theme} dark={s.dark} />
     </Section>
   );
 }
@@ -336,6 +337,37 @@ export function IdentityCard({ c }: SectionProps) {
   );
 }
 
+/* ---------------- معرفی افراد ---------------- */
+export function Team({ c }: SectionProps) {
+  const members = ((c.members ?? []) as { photo?: { src: string; alt: string }; name: string; role?: string; bio?: string }[]).filter((m) => m.name);
+  if (!members.length) return null;
+  const s = sf(c.surface);
+  return (
+    <Section c={c}>
+      <Heading c={c} dark={s.dark} />
+      <Stagger className="mt-12 grid gap-4 sm:grid-cols-2">
+        {members.map((m, i) => (
+          <StaggerItem key={i}>
+            <article className={cn("flex h-full items-center gap-5 rounded-2xl border p-6", s.dark ? "border-white/10 bg-white/[0.035]" : "border-line bg-white")}>
+              {m.photo?.src ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={m.photo.src} alt={m.photo.alt || m.name} width={96} height={96} loading="lazy" className="size-24 shrink-0 rounded-2xl object-cover" />
+              ) : (
+                <span className="grid size-24 shrink-0 place-items-center rounded-2xl bg-paper text-ink-3"><Icon name="user" className="size-8" /></span>
+              )}
+              <div className="min-w-0">
+                <h3 className={cn("text-[17.5px] font-extrabold", s.dark && "text-white")}>{m.name}</h3>
+                {m.role && <p className={cn("text-[14px] font-semibold", s.dark ? "text-white/70" : "text-amber-ink")}>{m.role}</p>}
+                {m.bio && <p className={cn("mt-1.5 text-[14.5px] leading-7", s.dark ? "text-white/60" : "text-ink-2")}>{m.bio}</p>}
+              </div>
+            </article>
+          </StaggerItem>
+        ))}
+      </Stagger>
+    </Section>
+  );
+}
+
 /* ---------------- حوزه‌های فعالیت ---------------- */
 export function Pillars({ c, ctx }: SectionProps) {
   return (
@@ -401,6 +433,7 @@ export function CycleDiagram({ c, ctx }: SectionProps) {
           </div>
         )}
       </Reveal>
+      <SectionCta cta={c.cta} theme={c.theme} />
     </Section>
   );
 }

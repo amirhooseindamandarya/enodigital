@@ -15,7 +15,7 @@ const normDigits = (s: string) => s.replace(/[۰-۹]/g, (d) => String("۰۱۲۳�
 const isPhone = (v: string) => /^\+?\d{7,15}$/.test(normDigits(v).replace(/[\s\-()]/g, ""));
 const isEmail = (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim());
 
-export function CmsForm({ form, locale, dark, submitLabel, context, fallbackContact }: { form: ResolvedForm; locale: Locale; dark?: boolean; submitLabel?: string; context?: string; fallbackContact?: string }) {
+export function CmsForm({ form, locale, dark, submitLabel, note, context, fallbackContact }: { form: ResolvedForm; locale: Locale; dark?: boolean; submitLabel?: string; note?: string; context?: string; fallbackContact?: string }) {
   const uid = useId();
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [state, setState] = useState<"idle" | "sending" | "sent" | "error" | "unconfigured">("idle");
@@ -119,6 +119,7 @@ export function CmsForm({ form, locale, dark, submitLabel, context, fallbackCont
         {state === "sending" && <Loader2 className="size-4 animate-spin" aria-hidden />}
         {submitLabel || form.submitLabel}
       </button>
+      {note && <p className={cn("-mt-1 text-center text-[13.5px] sm:col-span-2", dark ? "text-white/60" : "text-ink-3")}>{note}</p>}
 
       <div id={`${uid}-status`} role="status" aria-live="polite" className="sm:col-span-2">
         {state === "sent" && <p className={cn("flex items-start gap-2 rounded-xl p-3 text-[14px]", dark ? "bg-teal/15 text-[#7fe9dc]" : "bg-teal/10 text-teal-700")}><CheckCircle2 className="mt-0.5 size-4 shrink-0" aria-hidden />{form.successMessage}</p>}

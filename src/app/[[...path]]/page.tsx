@@ -37,7 +37,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (m.kind === "redirect") return { title: brand, robots: { index: false, follow: true }, alternates: { canonical: `${SITE_URL}${m.to}` } };
   if (m.kind === "notfound") return { title: `${ui("notFoundCode", l)} | ${brand}`, robots: { index: false } };
 
-  let title = "", description = "", canonicalPath = "";
+  let title = "", description = "", canonicalPath = "", ogRef = "";
   if (m.kind === "post") {
     const tr = site.blog.posts.find((p) => p.slug === m.slug)!.translations;
     const x = (tr[l] ?? tr[DEFAULT_LOCALE])!;
@@ -47,11 +47,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const base = seo?.seo_title || (m.page.translations[l] ?? m.page.translations[DEFAULT_LOCALE]).title;
     title = m.page.key === "home" || base.includes(brand) ? base : `${base} | ${brand}`;
     description = seo?.meta_description ?? "";
+    ogRef = seo?.og_image ?? "";
     canonicalPath = pathFor(l, (m.page.translations[l] ?? m.page.translations[DEFAULT_LOCALE]).slug);
   }
   const alts = alternatesFor(site, m);
   const url = `${SITE_URL}${canonicalPath}`;
-  const ogFile = site.media.find((x) => x.ref === "og-cover")?.file;
+  // تصویر اختصاصی صفحه (seo.og_image) اگر در کتابخانهٔ رسانه باشد، وگرنه تصویر عمومی
+  const ogFile = (ogRef && site.media.find((x) => x.ref === ogRef)?.file) || site.media.find((x) => x.ref === "og-cover")?.file;
   const og = ogFile ? `${SITE_URL}/${ogFile}` : undefined;
   return {
     metadataBase: new URL(SITE_URL + "/"),

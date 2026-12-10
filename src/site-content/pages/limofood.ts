@@ -1,5 +1,5 @@
 import { OTHER } from "./limoc";
-import { F, M, items, page, s, t } from "../helpers";
+import { F, M, items, only, page, s, t } from "../helpers";
 import { PRICING } from "./pricing";
 
 const PRIMARY = t("درخواست مشاورهٔ راه‌اندازی", "Request a setup consultation", "اطلب استشارة الإطلاق");
@@ -97,7 +97,8 @@ export const limofood = page("limofood", "لیموفود", "limofood", ["لیم�
     ],
     theme: "limofood", surface: "white",
   }),
-  PRICING("limofood", "limofood", "white"),
+  // بخش خرید اشتراک فعلاً از نسخهٔ فارسی برداشته شده است
+  only("en,ar", PRICING("limofood", "limofood", "white")),
   s("lead_form", "درخواست مشاوره", {
     layout: "banner", badge: t("لیموفود", "LimoFood", "ليموفود"),
     title: t("کانال فروش آنلاین خودتان را راه بیندازید", "Launch your own online sales channel", "أطلق قناة البيع الإلكترونية الخاصة بك"),

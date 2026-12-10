@@ -15,7 +15,7 @@ export default function GlobalNotFound() {
           <div aria-hidden className="grid-lines pointer-events-none absolute inset-0" />
           <div className="relative">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/media/logo-mark-white.png" alt="" width={44} height={45} className="mx-auto h-11 w-auto" />
+            <img src="/media/logo-mark-white.png" alt="اِنو دیجیتال" width={44} height={45} className="mx-auto h-11 w-auto" />
             <p className="mt-6 text-[14px] font-bold text-[#f5b82e]">خطای ۴۰۴ · Error 404</p>
             <h1 className="h-section mt-3 text-white">صفحه‌ای که دنبالش هستید پیدا نشد</h1>
             <p className="mt-2 text-white/60" dir="ltr" lang="en">We couldn’t find that page · <span lang="ar">لم نعثر على الصفحة المطلوبة</span></p>

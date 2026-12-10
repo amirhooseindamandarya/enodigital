@@ -60,6 +60,13 @@ export function resolveForm(ctx: Ctx, key: string): ResolvedForm | undefined {
   };
 }
 
+/** آیا این شیء (سکشن، ردیف یا گروه) با فیلد show_in از زبان جاری کنار گذاشته شده است؟ */
+export function hiddenIn(obj: unknown, locale: Locale): boolean {
+  const v = (obj as { show_in?: unknown } | null | undefined)?.show_in;
+  if (typeof v !== "string" || !v.trim()) return false;
+  return !v.split(/[,\s]+/).filter(Boolean).includes(locale);
+}
+
 export function resolveValue(ctx: Ctx, field: FieldDef, v: unknown): unknown {
   if (v === undefined || v === null) {
     if (field.type === "repeater") return [];
@@ -80,8 +87,8 @@ export function resolveValue(ctx: Ctx, field: FieldDef, v: unknown): unknown {
       return slug ? { slug, href: postHref(ctx.site, slug, ctx.locale) } : undefined;
     }
     case "form_reference": return resolveForm(ctx, (v as { form?: string }).form ?? "");
-    case "repeater": return (v as Record<string, unknown>[]).map((row) => resolveObject(ctx, field.children ?? [], row));
-    case "group": return resolveObject(ctx, field.children ?? [], v as Record<string, unknown>);
+    case "repeater": return (v as Record<string, unknown>[]).filter((row) => !hiddenIn(row, ctx.locale)).map((row) => resolveObject(ctx, field.children ?? [], row));
+    case "group": return resolveObject(ctx, field.children ?? [], hiddenIn(v, ctx.locale) ? {} : (v as Record<string, unknown>));
     default: return v;
   }
 }

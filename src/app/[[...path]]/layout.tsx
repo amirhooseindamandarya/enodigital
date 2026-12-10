@@ -3,6 +3,8 @@ import localFont from "next/font/local";
 import "../globals.css";
 import { Header, type HeaderProduct } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
+import { MobileContactBar } from "@/components/layout/mobile-contact-bar";
+import { contactLinks } from "@/lib/contact";
 import { MotionProvider } from "@/components/motion/reveal";
 import { JsonLd } from "@/lib/seo";
 import { getSite, SITE_URL } from "@/cms/site";
@@ -51,17 +53,25 @@ export default async function RootLayout({ children, params }: { children: React
   const header = g.header;
   const year = new Intl.DateTimeFormat(locale === "fa" ? "fa-IR-u-ca-persian" : meta.numbering, { year: "numeric" }).format(new Date());
   const footerMenu = resolveMenu(ctx, "footer");
+  const contacts = contactLinks(g.contact_info, locale);
+  const legal = { name: brand.legal_name as string, nationalId: brand.national_id as string, regNo: brand.registration_no as string };
 
   return (
     <html lang={meta.htmlLang} dir={meta.dir} className={vazir.variable}>
       <body>
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-3 focus:z-[100] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:shadow-lg">{ui("skip", locale)}</a>
-        <JsonLd data={{ "@context": "https://schema.org", "@type": "Organization", name: brand.name, alternateName: logo.nameEn, url: SITE_URL, logo: `${SITE_URL}/icon-512.png`, description: brand.description }} />
+        <JsonLd data={{
+          "@context": "https://schema.org", "@type": "Organization", name: brand.name, alternateName: logo.nameEn, url: SITE_URL, logo: `${SITE_URL}/icon-512.png`, description: brand.description,
+          ...(g.contact_info.phone || g.contact_info.sales_mobile ? { telephone: g.contact_info.phone || g.contact_info.sales_mobile } : {}),
+          ...(g.contact_info.email ? { email: g.contact_info.email } : {}),
+          ...(g.contact_info.address ? { address: g.contact_info.address } : {}),
+        }} />
         <MotionProvider>
           <Header
             locale={locale} dir={meta.dir} darkTop={isDarkTop(first?.type, first?.content)} homeHref={pathFor(locale)} logo={logo}
             nav={resolveMenu(ctx, "header")} products={products}
             cta={header.cta?.href ? { label: header.cta.label, href: header.cta.href } : undefined}
+            phones={contacts.filter((x) => x.kind === "phone" || x.kind === "sales")}
             mega={{ eyebrow: header.mega_eyebrow, title: header.mega_title, desc: header.mega_desc, buttons: header.mega_buttons }}
             languages={alternatesFor(site, m)}
             account={{ href: `${locale === "fa" ? "" : `/${locale}`}/account/`, label: at("account", locale) }}
@@ -70,9 +80,12 @@ export default async function RootLayout({ children, params }: { children: React
           <main id="main">{children}</main>
           <Footer
             locale={locale} logo={logo} homeHref={pathFor(locale)} legalTagline={brand.legal_tagline} note={brand.footer_note} columns={footerMenu}
-            contact={{ title: g.footer.contact_title, phone: g.contact_info.phone, email: g.contact_info.email, address: g.contact_info.address, hours: g.contact_info.hours, socials: g.contact_info.socials, formLabel: g.contact_info.form_link_label, formHref: pageHref(site, "contact", locale) }}
+            contact={{ title: g.footer.contact_title, links: contacts, address: g.contact_info.address, hours: g.contact_info.hours, socials: g.contact_info.socials, formLabel: g.contact_info.form_link_label, formHref: pageHref(site, "contact", locale) }}
+            legal={legal}
+            padForBar={contacts.some((x) => x.kind !== "email")}
             copyright={`© ${year} ${brand.name}. ${ui("rights", locale)}`}
           />
+          <MobileContactBar locale={locale} links={contacts.filter((x) => x.kind === "sales" || x.kind === "phone" || x.kind === "messenger")} />
         </MotionProvider>
       </body>
     </html>

@@ -3,10 +3,11 @@ import { Reveal } from "@/components/motion/reveal";
 import { Icon } from "@/components/ui/icon";
 import { ui } from "@/cms/i18n";
 import { cn } from "@/lib/utils";
+import { contactLinks } from "@/lib/contact";
 import { CmsForm } from "./form";
 import { Arrow, Breadcrumb, Check, Heading, SmartLink, th, type C, type SectionProps } from "./kit";
 
-const fallbackContact = (ctx: SectionProps["ctx"]) => ctx.g.contact_info.phone || ctx.g.contact_info.email || "";
+const fallbackContact = (ctx: SectionProps["ctx"]) => ctx.g.contact_info.sales_mobile || ctx.g.contact_info.phone || ctx.g.contact_info.email || "";
 
 export function LeadFormSection({ c, ctx }: SectionProps) {
   if (!c.form) return null;
@@ -22,7 +23,7 @@ export function LeadFormSection({ c, ctx }: SectionProps) {
             {bullets.length > 0 && <ul className="mt-8 grid gap-3 text-[15px] text-ink-2">{bullets.map((b, i) => <li key={i} className="flex items-center gap-3"><Check theme={c.theme} />{b.text}</li>)}</ul>}
           </div>
           <div className="rounded-3xl border border-line bg-paper p-6 sm:p-9">
-            <CmsForm form={c.form} locale={ctx.locale} submitLabel={c.submit_label} context={c.context} fallbackContact={fallbackContact(ctx)} />
+            <CmsForm form={c.form} locale={ctx.locale} submitLabel={c.submit_label} note={c.submit_note} context={c.context} fallbackContact={fallbackContact(ctx)} />
           </div>
         </div>
       </section>
@@ -46,7 +47,7 @@ export function LeadFormSection({ c, ctx }: SectionProps) {
             )}
           </div>
           <div className="relative rounded-2xl border border-white/10 bg-white/[0.03] p-5 sm:p-7">
-            <CmsForm form={c.form} locale={ctx.locale} dark submitLabel={c.submit_label} context={c.context} fallbackContact={fallbackContact(ctx)} />
+            <CmsForm form={c.form} locale={ctx.locale} dark submitLabel={c.submit_label} note={c.submit_note} context={c.context} fallbackContact={fallbackContact(ctx)} />
           </div>
         </div>
       </div>
@@ -56,6 +57,7 @@ export function LeadFormSection({ c, ctx }: SectionProps) {
 
 export function ContactPanel({ c, ctx }: SectionProps) {
   const ci = ctx.g.contact_info;
+  const methods = contactLinks(ci, ctx.locale);
   const links = (c.quick_links ?? []) as C[];
   return (
     <section className="bg-paper pt-[72px]">
@@ -64,14 +66,6 @@ export function ContactPanel({ c, ctx }: SectionProps) {
         <div className="mt-10 grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
           <div>
             <Heading c={c} as="h1" />
-            {(ci.phone || ci.email || ci.address || ci.hours) && (
-              <ul className="mt-10 grid gap-4">
-                {ci.phone && <li className="flex items-center gap-3"><Icon name="phone" className="size-5 text-indigo" /><a href={`tel:${ci.phone.replace(/\s/g, "")}`} dir="ltr" className="font-bold">{ci.phone}</a></li>}
-                {ci.email && <li className="flex items-center gap-3"><Icon name="mail" className="size-5 text-indigo" /><a href={`mailto:${ci.email}`} dir="ltr" className="font-bold">{ci.email}</a></li>}
-                {ci.address && <li className="flex items-center gap-3"><Icon name="map" className="size-5 text-indigo" />{ci.address}</li>}
-                {ci.hours && <li className="flex items-center gap-3"><Icon name="clock" className="size-5 text-indigo" />{ci.hours}</li>}
-              </ul>
-            )}
             {links.length > 0 && (
               <div className="mt-10 grid gap-3">
                 {c.quick_title && <p className="text-[13.5px] font-bold text-ink-3">{c.quick_title}</p>}
@@ -90,9 +84,25 @@ export function ContactPanel({ c, ctx }: SectionProps) {
               </div>
             )}
           </div>
-          <div className="rounded-3xl border border-line bg-white p-6 shadow-[var(--shadow-soft)] sm:p-9">
-            {c.form_title && <h2 className="mb-6 text-[20px] font-extrabold">{c.form_title}</h2>}
-            {c.form && <CmsForm form={c.form} locale={ctx.locale} fallbackContact={fallbackContact(ctx)} />}
+          <div className="grid content-start gap-6">
+            {(methods.length > 0 || ci.address || ci.hours) && (
+              <ul className="grid gap-3 rounded-3xl border border-line bg-white p-5 sm:grid-cols-2 sm:p-6">
+                {methods.map((m) => (
+                  <li key={m.kind}>
+                    <a href={m.href} {...(m.external ? { target: "_blank", rel: "noopener" } : {})} className="flex items-center gap-3 rounded-2xl p-2 hover:bg-paper">
+                      <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-paper text-indigo"><Icon name={m.icon} className="size-5" /></span>
+                      <span className="min-w-0"><span className="block text-[12.5px] text-ink-3">{m.label}</span><b dir="ltr" className="block truncate text-start rtl:text-right">{m.value}</b></span>
+                    </a>
+                  </li>
+                ))}
+                {ci.address && <li className="flex items-center gap-3 p-2 sm:col-span-2"><span className="grid size-10 shrink-0 place-items-center rounded-xl bg-paper text-indigo"><Icon name="map" className="size-5" /></span><span className="leading-7">{ci.address}</span></li>}
+                {ci.hours && <li className="flex items-center gap-3 p-2 sm:col-span-2"><span className="grid size-10 shrink-0 place-items-center rounded-xl bg-paper text-indigo"><Icon name="clock" className="size-5" /></span><span className="text-ink-2">{ci.hours}</span></li>}
+              </ul>
+            )}
+            <div className="rounded-3xl border border-line bg-white p-6 shadow-[var(--shadow-soft)] sm:p-9">
+              {c.form_title && <h2 className="mb-6 text-[20px] font-extrabold">{c.form_title}</h2>}
+              {c.form && <CmsForm form={c.form} locale={ctx.locale} fallbackContact={fallbackContact(ctx)} />}
+            </div>
           </div>
         </div>
       </div>

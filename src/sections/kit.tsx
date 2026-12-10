@@ -1,4 +1,5 @@
 /* ابزارهای مشترک کامپوننت‌های سکشن: تم، سطح، دکمه، تصویر، مسیر صفحه */
+import type { ContactInfo } from "@/lib/contact";
 import Link from "next/link";
 import { Reveal } from "@/components/motion/reveal";
 import { buttonVariants } from "@/components/ui/button";
@@ -39,7 +40,7 @@ export type Project = {
 };
 export type Globals = {
   brand: C; header: C; footer: C;
-  contact_info: { phone?: string; email?: string; address: string; hours: string; socials: { name: string; url: string }[]; form_link_label: string };
+  contact_info: ContactInfo;
   products: { items: Product[] };
   projects: { items: Project[] };
 };
@@ -151,6 +152,12 @@ export function Buttons({ items, theme, dark, size = "lg", className, firstArrow
       ))}
     </div>
   );
+}
+
+/** دکمهٔ اختیاری پایان بخش (فیلد cta) */
+export function SectionCta({ cta, theme, dark, className }: { cta?: LinkItem; theme?: string; dark?: boolean; className?: string }) {
+  if (!cta?.label || !cta.href) return null;
+  return <Buttons items={[{ ...cta, style: "primary" }]} theme={theme} dark={dark} firstArrow={false} className={cn("mt-10 sm:justify-center", className)} />;
 }
 
 /** فلش جهت‌دار: در فارسی/عربی به چپ، در انگلیسی به راست */

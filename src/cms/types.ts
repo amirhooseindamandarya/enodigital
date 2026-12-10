@@ -56,7 +56,7 @@ export type PageDef = {
   internal_name: string;
   status: "published" | "draft";
   translations: Partial<Record<Locale, { title: string; slug: string }>> & { fa: { title: string; slug: string } };
-  seo?: Partial<Record<Locale, { seo_title?: string; meta_description?: string }>>;
+  seo?: Partial<Record<Locale, { seo_title?: string; meta_description?: string; /** شناسهٔ تصویر در کتابخانهٔ رسانه؛ خالی = تصویر اشتراک‌گذاری عمومی */ og_image?: string }>>;
   sections: SectionInstance[];
 };
 

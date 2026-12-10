@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ResolvedMenuItem } from "@/cms/resolve";
+import type { ContactLink } from "@/lib/contact";
 import { Logo, type LogoData } from "./logo";
 
 const SOCIAL: Record<string, Record<string, string>> = {
@@ -17,8 +18,18 @@ export type FooterProps = {
   legalTagline: string;
   note: string;
   columns: ResolvedMenuItem[];
-  contact: { title: string; phone?: string; email?: string; address?: string; hours?: string; socials: { name: string; url: string }[]; formLabel: string; formHref: string };
+  contact: { title: string; links: ContactLink[]; address?: string; hours?: string; socials: { name: string; url: string }[]; formLabel: string; formHref: string };
+  /** نام ثبتی، شناسهٔ ملی و شمارهٔ ثبت؛ هر کدام خالی باشد نمایش داده نمی‌شود */
+  legal: { name?: string; nationalId?: string; regNo?: string };
+  /** فاصلهٔ پایین برای نوار ثابت تماس در موبایل */
+  padForBar?: boolean;
   copyright: string;
+};
+
+const LEGAL: Record<string, { nid: string; reg: string }> = {
+  fa: { nid: "شناسهٔ ملی", reg: "شمارهٔ ثبت" },
+  en: { nid: "National ID", reg: "Registration no." },
+  ar: { nid: "الرقم الوطني", reg: "رقم التسجيل" },
 };
 
 export function Footer(p: FooterProps) {
@@ -42,8 +53,12 @@ export function Footer(p: FooterProps) {
         <div>
           <h2 className="mb-4 text-[13px] font-bold text-white/45">{c.title}</h2>
           <ul className="grid gap-3 text-[14.5px] text-white/75">
-            {c.phone && <li><a href={`tel:${c.phone.replace(/\s/g, "")}`} dir="ltr" className="hover:text-white">{c.phone}</a></li>}
-            {c.email && <li><a href={`mailto:${c.email}`} dir="ltr" className="hover:text-white">{c.email}</a></li>}
+            {c.links.map((l) => (
+              <li key={l.kind}>
+                <span className="block text-[12.5px] text-white/45">{l.label}</span>
+                <a href={l.href} dir="ltr" {...(l.external ? { target: "_blank", rel: "noopener" } : {})} className="hover:text-white">{l.value}</a>
+              </li>
+            ))}
             {c.address && <li className="leading-7">{c.address}</li>}
             {c.hours && <li className="text-white/55">{c.hours}</li>}
             <li><Link href={c.formHref} className="font-semibold text-amber hover:text-[#ffc94d]">{c.formLabel}</Link></li>
@@ -57,9 +72,18 @@ export function Footer(p: FooterProps) {
           )}
         </div>
       </div>
-      <div className="border-t border-white/10">
+      <div className={p.padForBar ? "border-t border-white/10 pb-[76px] lg:pb-0" : "border-t border-white/10"}>
         <div className="container-x flex flex-col gap-2 py-6 text-[13px] text-white/45 sm:flex-row sm:justify-between">
-          <p>{p.copyright}</p>
+          <div className="grid gap-1">
+            <p>{p.copyright}</p>
+            {(p.legal.name || p.legal.nationalId || p.legal.regNo) && (
+              <p className="flex flex-wrap gap-x-4 gap-y-1">
+                {p.legal.name && <span>{p.legal.name}</span>}
+                {p.legal.nationalId && <span>{(LEGAL[p.locale] ?? LEGAL.fa).nid}: <span dir="ltr">{p.legal.nationalId}</span></span>}
+                {p.legal.regNo && <span>{(LEGAL[p.locale] ?? LEGAL.fa).reg}: <span dir="ltr">{p.legal.regNo}</span></span>}
+              </p>
+            )}
+          </div>
           <p dir="ltr">ENODIGITAL</p>
         </div>
       </div>

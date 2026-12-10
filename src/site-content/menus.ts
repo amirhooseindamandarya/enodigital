@@ -1,7 +1,9 @@
 import type { MenuDef } from "@/cms/types";
 import { t } from "@/cms/fields";
 
-/** header: منوی اصلی (آیتم اول با زیرمنو = منوی بزرگ محصولات) · footer: ستون‌های فوتر */
+/**
+ * «قیمت‌ها» و «خدمات دیجیتال» فعلاً از منوها برداشته شده‌اند (صفحه‌هایشان سر جایشان هستند).
+ * header: منوی اصلی (آیتم اول با زیرمنو = منوی بزرگ محصولات) · footer: ستون‌های فوتر */
 export const menus: MenuDef[] = [
   {
     key: "header",
@@ -15,8 +17,6 @@ export const menus: MenuDef[] = [
           { page: "benefits", label: t("سامانهٔ رفاهیات", "Benefits Platform", "منصة المزايا") },
         ],
       },
-      { page: "services", label: t("خدمات دیجیتال", "Digital services", "الخدمات الرقمية") },
-      { page: "pricing", label: t("قیمت‌ها", "Pricing", "الأسعار") },
       { page: "custom-software", label: t("نرم‌افزار سفارشی", "Custom software", "برمجيات مخصصة") },
       { page: "projects", label: t("پروژه‌ها", "Projects", "المشاريع") },
       { page: "blog", label: t("مقالات", "Articles", "المقالات") },
@@ -35,13 +35,11 @@ export const menus: MenuDef[] = [
           { page: "limofood", label: t("لیموفود", "LimoFood", "ليموفود") },
           { page: "benefits", label: t("سامانهٔ رفاهیات", "Benefits Platform", "منصة المزايا") },
           { page: "products", label: t("همهٔ محصولات", "All products", "جميع المنتجات") },
-          { page: "pricing", label: t("قیمت‌ها و خرید", "Pricing", "الأسعار") },
         ],
       },
       {
         label: t("خدمات", "Services", "الخدمات"),
         children: [
-          { page: "services", label: t("خدمات دیجیتال", "Digital services", "الخدمات الرقمية") },
           { page: "custom-software", label: t("توسعهٔ نرم‌افزار سفارشی", "Custom software development", "تطوير البرمجيات المخصصة") },
           { page: "projects", label: t("نمونه‌کارها", "Case studies", "أعمالنا") },
         ],
